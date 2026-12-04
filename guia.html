@@ -1,0 +1,76 @@
+
+# IMPORTAR FLASK
+# Flask permite crear un servidor web utilizando Python.
+from flask import Flask, send_from_directory
+
+
+# IMPORTAR OS
+# OS permite trabajar con las carpetas y rutas del sistema.
+import os
+
+
+# CREAR LA APLICACIÓN
+# Inicializa nuestro servidor Flask.
+app = Flask(__name__)
+
+
+# IDENTIFICAR LA CARPETA DEL PROYECTO
+# __file__ identifica este archivo app.py.
+# abspath obtiene su dirección completa.
+# dirname obtiene la carpeta donde se encuentra.
+# Así Flask sabe dónde está guardado FERENA.
+CARPETA = os.path.dirname(os.path.abspath(__file__))
+
+
+# CREAR LA DIRECCIÓN PRINCIPAL
+# @app.route("/") indica qué función se ejecuta
+# cuando alguien entra a la página principal del servidor.
+@app.route("/")
+
+
+# FUNCIÓN DE INICIO
+# Esta función se ejecuta cuando el navegador solicita "/".
+def inicio():
+
+    # BUSCAR Y ENVIAR INDEX.HTML
+    # Flask busca index.html dentro de la carpeta FERENA.
+    # Después lo envía al navegador para mostrar el sitio.
+    return send_from_directory(CARPETA, "index.html")
+
+
+# CREAR UNA RUTA PARA LOS ARCHIVOS DEL PROYECTO
+# <path:archivo> permite recibir rutas como:
+# estilo.css, ferenia.js o assets/imagen.png.
+@app.route("/<path:archivo>")
+
+
+# FUNCIÓN PARA ENTREGAR ARCHIVOS
+# archivo contiene la ruta que está solicitando el navegador.
+def archivos(archivo):
+
+    # ENVIAR EL ARCHIVO SOLICITADO
+    # Busca el archivo dentro de FERENA y lo entrega al navegador.
+    return send_from_directory(CARPETA, archivo)
+
+
+# COMPROBAR SI APP.PY SE EJECUTA DIRECTAMENTE
+# Evita iniciar el servidor automáticamente si este archivo
+# se importa desde otro programa Python.
+if __name__ == "__main__":
+
+
+    # INICIAR EL SERVIDOR
+    app.run(
+
+        # ESCUCHAR TODAS LAS INTERFACES DE RED
+        # Permite conexiones desde otros dispositivos de la red.
+        host="0.0.0.0",
+
+        # PUERTO DEL SERVIDOR
+        # El servidor estará disponible en el puerto 8080.
+        port=8080,
+
+        # MODO DE DEPURACIÓN
+        # False desactiva el modo de desarrollo y el recargador.
+        debug=False
+    )

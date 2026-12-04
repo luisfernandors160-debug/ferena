@@ -1,0 +1,3014 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050711">
+<meta name="description" content="FERENA: vendedores inteligentes, automatización e inteligencia artificial para negocios.">
+
+<title>FERENA | Digital Intelligence Experience</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* =====================================
+   01. CONFIGURACION GENERAL
+===================================== */
+
+:root {
+  --bg:#050711;
+  --panel:#0b1427;
+  --panel2:#101d35;
+  --cyan:#00eaff;
+  --blue:#087bff;
+  --purple:#a855ff;
+  --green:#00e6a0;
+  --white:#f3f8ff;
+  --muted:#91a3bd;
+  --line:rgba(0,234,255,.18);
+  --font:'DM Sans',sans-serif;
+  --tech:'Orbitron',sans-serif;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:85px;
+}
+
+body {
+  background:var(--bg);
+  color:var(--white);
+  font-family:var(--font);
+  overflow-x:hidden;
+}
+
+button,a {
+  font:inherit;
+}
+
+button {
+  -webkit-tap-highlight-color:transparent;
+}
+
+a {
+  color:inherit;
+}
+
+img {
+  display:block;
+  max-width:100%;
+}
+
+/* =====================================
+   02. FONDO DIGITAL
+===================================== */
+
+.digital-bg {
+  position:fixed;
+  inset:0;
+  z-index:-5;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 15% 15%,rgba(0,100,255,.17),transparent 40%),
+    radial-gradient(ellipse at 85% 75%,rgba(140,0,255,.13),transparent 40%),
+    #050711;
+}
+
+.digital-bg::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  opacity:.19;
+  background-image:
+    linear-gradient(rgba(0,234,255,.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,234,255,.08) 1px,transparent 1px);
+  background-size:65px 65px;
+  mask-image:linear-gradient(to bottom,black,transparent 90%);
+  animation:gridMove 40s linear infinite;
+}
+
+@keyframes gridMove {
+  to { background-position:65px 65px; }
+}
+
+.digital-glow {
+  position:fixed;
+  width:380px;
+  height:380px;
+  top:35%;
+  left:35%;
+  border-radius:50%;
+  background:rgba(0,130,255,.13);
+  filter:blur(100px);
+  pointer-events:none;
+  z-index:-3;
+  animation:glowMove 15s ease-in-out infinite alternate;
+}
+
+@keyframes glowMove {
+  to { transform:translate(120px,-90px) scale(1.3); }
+}
+
+#particles {
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:-2;
+}
+
+.particle {
+  position:absolute;
+  bottom:-20px;
+  width:3px;
+  height:3px;
+  border-radius:50%;
+  background:var(--cyan);
+  box-shadow:0 0 12px var(--cyan);
+  animation:particleMove linear infinite;
+}
+
+@keyframes particleMove {
+  0% { transform:translateY(0); opacity:0; }
+  15% { opacity:.7; }
+  85% { opacity:.4; }
+  100% { transform:translateY(-110vh); opacity:0; }
+}
+
+.noise {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:90;
+  opacity:.018;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.progress {
+  position:fixed;
+  top:0;
+  left:0;
+  width:0;
+  height:3px;
+  z-index:150;
+  background:linear-gradient(90deg,var(--cyan),var(--purple));
+  box-shadow:0 0 15px var(--cyan);
+}
+
+/* =====================================
+   03. NAVEGACION
+===================================== */
+
+.topbar {
+  position:sticky;
+  top:0;
+  z-index:100;
+  min-height:76px;
+  padding:12px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  background:rgba(5,7,17,.86);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--line);
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-decoration:none;
+}
+
+.brand-mark {
+  width:43px;
+  height:43px;
+  display:grid;
+  place-items:center;
+  border:1px solid var(--cyan);
+  border-radius:11px;
+  color:var(--cyan);
+  font:800 22px var(--tech);
+  background:rgba(0,234,255,.08);
+  box-shadow:0 0 22px rgba(0,234,255,.15);
+}
+
+.brand b {
+  display:block;
+  font:700 16px var(--tech);
+  letter-spacing:2px;
+}
+
+.brand small {
+  display:block;
+  margin-top:5px;
+  font-size:8px;
+  letter-spacing:1.4px;
+  color:var(--muted);
+}
+
+.topbar nav {
+  display:flex;
+  align-items:center;
+  gap:25px;
+}
+
+.topbar nav a {
+  color:#a9bad0;
+  font-size:11px;
+  text-decoration:none;
+  transition:.3s;
+}
+
+.topbar nav a:hover {
+  color:var(--cyan);
+}
+
+.top-cta {
+  padding:12px 16px;
+  border:1px solid rgba(0,234,255,.4);
+  border-radius:5px;
+  color:var(--cyan);
+  text-decoration:none;
+  font-size:10px;
+  transition:.3s;
+}
+
+.top-cta:hover {
+  color:#050711;
+  background:var(--cyan);
+  box-shadow:0 0 25px rgba(0,234,255,.3);
+}
+
+.menu-toggle {
+  display:none;
+  padding:8px 12px;
+  border:1px solid var(--line);
+  background:transparent;
+  color:var(--cyan);
+  border-radius:6px;
+  font-size:21px;
+  cursor:pointer;
+}
+
+/* =====================================
+   04. HERO
+===================================== */
+
+.hero {
+  position:relative;
+  min-height:670px;
+  padding:90px 8%;
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  align-items:center;
+  gap:45px;
+  overflow:hidden;
+}
+
+.hero-copy {
+  position:relative;
+  z-index:2;
+}
+
+.eyebrow {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px;
+  color:var(--cyan);
+  font:10px var(--tech);
+  letter-spacing:2px;
+}
+
+.pulse-dot {
+  width:7px;
+  height:7px;
+  display:inline-block;
+  border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 12px var(--green);
+  animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  50% { opacity:.3; }
+}
+
+.hero h1 {
+  margin:28px 0;
+  font:800 clamp(38px,6vw,75px)/1.2 var(--tech);
+  letter-spacing:-2px;
+}
+
+.hero h1 em {
+  color:var(--cyan);
+  font-style:normal;
+  text-shadow:0 0 30px rgba(0,234,255,.3);
+}
+
+.lead {
+  max-width:520px;
+  color:#a6b7cc;
+  font-size:15px;
+  line-height:1.9;
+}
+
+.hero-actions {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:22px;
+  margin-top:32px;
+}
+
+.btn-primary {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:15px;
+  padding:16px 22px;
+  color:#030915;
+  background:linear-gradient(110deg,var(--cyan),#8de5ff);
+  text-decoration:none;
+  border-radius:5px;
+  font:700 10px var(--tech);
+  box-shadow:0 0 25px rgba(0,234,255,.17);
+  transition:.35s;
+}
+
+.btn-primary:hover {
+  transform:translateY(-4px);
+  box-shadow:0 0 40px rgba(0,234,255,.4);
+}
+
+.text-link {
+  color:#b9c7da;
+  text-decoration:none;
+  font-size:11px;
+}
+
+.text-link:hover {
+  color:var(--cyan);
+}
+
+.trust-row {
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
+  margin-top:40px;
+  color:#8195ae;
+  font:9px var(--tech);
+  letter-spacing:1px;
+}
+
+.hero-art {
+  position:relative;
+  min-height:440px;
+  display:grid;
+  place-items:center;
+  isolation:isolate;
+}
+
+.hero-art::before {
+  content:"";
+  position:absolute;
+  width:340px;
+  height:340px;
+  border:1px solid rgba(0,234,255,.15);
+  border-radius:50%;
+  box-shadow:0 0 90px rgba(0,130,255,.1),inset 0 0 90px rgba(0,130,255,.1);
+  animation:orbit 30s linear infinite;
+}
+
+@keyframes orbit {
+  to { transform:rotate(360deg); }
+}
+
+.hero-image-wrap {
+  position:relative;
+  width:min(100%,400px);
+  height:390px;
+  display:grid;
+  place-items:center;
+  animation:float 7s ease-in-out infinite;
+}
+
+.hero-image-wrap::before {
+  content:"";
+  position:absolute;
+  inset:15%;
+  border-radius:50%;
+  background:rgba(0,150,255,.18);
+  filter:blur(55px);
+}
+
+.hero-image-wrap img {
+  position:relative;
+  z-index:1;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  filter:drop-shadow(0 0 28px rgba(0,150,255,.3));
+}
+
+@keyframes float {
+  50% { transform:translateY(-15px); }
+}
+
+.orbit {
+  position:absolute;
+  width:420px;
+  height:180px;
+  border:1px solid rgba(0,234,255,.3);
+  border-radius:50%;
+  transform:rotate(-25deg);
+  animation:orbit 18s linear infinite;
+}
+
+.orbit.two {
+  width:470px;
+  height:250px;
+  border-color:rgba(168,85,255,.25);
+  animation-duration:25s;
+  animation-direction:reverse;
+}
+
+.floating-tag {
+  position:absolute;
+  z-index:3;
+  padding:12px 15px;
+  background:rgba(5,13,30,.9);
+  border:1px solid rgba(0,234,255,.3);
+  color:#c9eaff;
+  font:9px var(--tech);
+  letter-spacing:1px;
+  animation:float 5s ease-in-out infinite;
+}
+
+.floating-tag b {
+  color:var(--cyan);
+}
+
+.tag-top { top:55px; right:0; }
+.tag-bottom { bottom:60px; left:0; }
+
+/* =====================================
+   05. BARRA DINAMICA
+===================================== */
+
+.ticker {
+  overflow:hidden;
+  padding:17px 0;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  background:rgba(0,234,255,.025);
+}
+
+.ticker-track {
+  display:flex;
+  width:max-content;
+  gap:35px;
+  white-space:nowrap;
+  color:#a6b9d0;
+  font:10px var(--tech);
+  letter-spacing:2px;
+  animation:ticker 35s linear infinite;
+}
+
+.ticker-track span {
+  color:var(--cyan);
+}
+
+@keyframes ticker {
+  to { transform:translateX(-50%); }
+}
+
+/* =====================================
+   06. ENCABEZADOS
+===================================== */
+
+.section {
+  padding:105px 7%;
+}
+
+.section-heading {
+  max-width:800px;
+  margin:0 auto 55px;
+  text-align:center;
+}
+
+.kicker {
+  display:inline-block;
+  padding:10px 16px;
+  color:var(--cyan);
+  background:rgba(0,234,255,.045);
+  border:1px solid rgba(0,234,255,.3);
+  font:9px var(--tech);
+  letter-spacing:2px;
+}
+
+.section-heading h2 {
+  margin:23px 0 16px;
+  font:700 clamp(27px,4.5vw,46px)/1.4 var(--tech);
+}
+
+.section-heading h2 span {
+  color:var(--cyan);
+  text-shadow:0 0 20px rgba(0,234,255,.3);
+}
+
+.section-heading p {
+  max-width:650px;
+  margin:auto;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+}
+
+/* =====================================
+   07. UNIVERSO VENDEBOTS
+===================================== */
+
+.bot-universe {
+  position:relative;
+  padding:110px 6%;
+  overflow:hidden;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(0,90,255,.15),transparent 65%),
+    rgba(3,7,19,.8);
+}
+
+.bot-universe::before {
+  content:"";
+  position:absolute;
+  width:650px;
+  height:650px;
+  left:50%;
+  top:10%;
+  transform:translateX(-50%);
+  border:1px solid rgba(0,234,255,.07);
+  border-radius:50%;
+  box-shadow:0 0 100px rgba(0,234,255,.05),inset 0 0 100px rgba(0,234,255,.04);
+  pointer-events:none;
+}
+
+.bot-grid {
+  position:relative;
+  max-width:1250px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:35px;
+}
+
+/* TARJETA */
+
+.bot-card {
+  position:relative;
+  min-width:0;
+  padding:25px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  border:1px solid rgba(0,234,255,.2);
+  border-radius:15px;
+  background:linear-gradient(145deg,rgba(14,29,55,.97),rgba(5,9,22,.98));
+  box-shadow:0 15px 45px rgba(0,0,0,.25);
+  transition:transform .45s,border-color .45s,box-shadow .45s;
+  opacity:0;
+  transform:translateY(25px);
+}
+
+.bot-card.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+.bot-card:hover {
+  transform:translateY(-7px);
+  border-color:rgba(0,234,255,.65);
+  box-shadow:0 20px 60px rgba(0,0,0,.4),0 0 25px rgba(0,234,255,.1);
+}
+
+.bot-card::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:0;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(0,234,255,.12),transparent 55%);
+  transition:opacity .3s;
+}
+
+.bot-card:hover::before {
+  opacity:1;
+}
+
+.bot-top {
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:20px;
+}
+
+.bot-icon {
+  width:52px;
+  height:52px;
+  display:grid;
+  place-items:center;
+  border:1px solid rgba(0,234,255,.35);
+  border-radius:12px;
+  background:rgba(0,234,255,.08);
+  color:var(--cyan);
+  font-size:25px;
+  box-shadow:0 0 20px rgba(0,234,255,.12);
+}
+
+.bot-code {
+  color:#8197b2;
+  font:9px var(--tech);
+  letter-spacing:1px;
+}
+
+.bot-card h3 {
+  color:white;
+  font:700 16px var(--tech);
+  margin-bottom:10px;
+}
+
+.bot-description {
+  min-height:43px;
+  color:#a6b7cc;
+  font-size:12px;
+  line-height:1.8;
+}
+
+.bot-status {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin:15px 0;
+  color:var(--green);
+  font:9px var(--tech);
+}
+
+.bot-status i {
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 10px var(--green);
+  animation:pulse 1.5s infinite;
+}
+
+/* CONTENIDO INTERNO */
+
+.bot-showcase {
+  display:grid;
+  grid-template-columns:125px minmax(0,1fr);
+  gap:18px;
+  margin-top:10px;
+}
+
+.bot-portrait {
+  min-width:0;
+}
+
+.bot-image {
+  position:relative;
+  width:100%;
+  height:165px;
+  overflow:hidden;
+  border:1px solid rgba(0,234,255,.35);
+  border-radius:10px;
+  background:#101d35;
+  cursor:zoom-in;
+}
+
+.bot-image img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .65s cubic-bezier(.2,.8,.2,1),filter .5s;
+}
+
+.bot-image::after {
+  content:"⌕ AMPLIAR";
+  position:absolute;
+  inset:auto 0 0;
+  padding:10px 5px;
+  text-align:center;
+  color:var(--cyan);
+  background:rgba(0,5,15,.8);
+  font:8px var(--tech);
+  letter-spacing:1px;
+  opacity:0;
+  transition:.3s;
+}
+
+.bot-image:hover img {
+  transform:scale(1.16);
+  filter:brightness(1.15);
+}
+
+.bot-image:hover::after {
+  opacity:1;
+}
+
+.bot-portrait small {
+  display:block;
+  margin-top:10px;
+  text-align:center;
+  color:var(--cyan);
+  font:8px var(--tech);
+  line-height:1.6;
+}
+
+/* CHAT DE CADA BOT */
+
+.bot-conversation {
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+}
+
+.chat-title {
+  margin-bottom:9px;
+  color:var(--cyan);
+  font:8px var(--tech);
+  letter-spacing:1px;
+}
+
+.bot-chat {
+  height:210px;
+  min-height:210px;
+  padding:13px 10px;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  border:1px solid rgba(0,234,255,.17);
+  border-radius:9px;
+  background:rgba(0,0,0,.3);
+  scrollbar-width:thin;
+  scrollbar-color:var(--cyan) transparent;
+}
+
+.chat-line {
+  display:flex;
+  align-items:flex-end;
+  gap:7px;
+  animation:messageIn .3s ease;
+}
+
+.chat-line.user {
+  justify-content:flex-end;
+}
+
+.chat-avatar {
+  width:24px;
+  height:24px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:var(--cyan);
+  color:#050711;
+  font:10px var(--tech);
+}
+
+.chat-line.user .chat-avatar {
+  background:var(--purple);
+  color:white;
+}
+
+.chat-bubble {
+  max-width:88%;
+  padding:10px 11px;
+  border:1px solid rgba(0,234,255,.2);
+  border-radius:10px 10px 10px 3px;
+  background:rgba(0,234,255,.07);
+  color:#e0f7ff;
+  font-size:10px;
+  line-height:1.65;
+  overflow-wrap:anywhere;
+}
+
+.chat-line.user .chat-bubble {
+  border-color:rgba(168,85,255,.3);
+  border-radius:10px 10px 3px 10px;
+  background:rgba(168,85,255,.13);
+}
+
+.typing {
+  color:var(--cyan);
+  letter-spacing:3px;
+  animation:typing .8s infinite;
+}
+
+@keyframes typing {
+  50% { opacity:.2; }
+}
+
+@keyframes messageIn {
+  from { opacity:0; transform:translateY(7px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+/* VISTA WEB */
+
+.bot-web-preview {
+  margin-top:20px;
+}
+
+.preview-title {
+  margin-bottom:9px;
+  color:var(--cyan);
+  font:8px var(--tech);
+  letter-spacing:1px;
+}
+
+.web-image {
+  position:relative;
+  width:100%;
+  height:150px;
+  overflow:hidden;
+  border:1px solid rgba(0,234,255,.25);
+  border-radius:9px;
+  background:#101d35;
+  cursor:zoom-in;
+}
+
+.web-image img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:top;
+  transition:transform .7s,filter .5s;
+}
+
+.web-image:hover img {
+  transform:scale(1.12);
+  filter:brightness(1.15);
+}
+
+.web-image::after {
+  content:"VER EXPERIENCIA WEB";
+  position:absolute;
+  inset:auto 0 0;
+  padding:10px;
+  background:rgba(0,5,15,.8);
+  color:var(--cyan);
+  font:8px var(--tech);
+  text-align:center;
+  opacity:0;
+  transition:.3s;
+}
+
+.web-image:hover::after {
+  opacity:1;
+}
+
+.preview-caption {
+  margin-top:8px;
+  color:var(--muted);
+  font-size:10px;
+}
+
+/* ACCIONES */
+
+.bot-actions {
+  display:flex;
+  gap:9px;
+  margin-top:18px;
+}
+
+.bot-test {
+  flex:1;
+  min-height:43px;
+  padding:11px;
+  border:1px solid rgba(0,234,255,.4);
+  border-radius:6px;
+  color:var(--cyan);
+  background:rgba(0,234,255,.05);
+  font:9px var(--tech);
+  cursor:pointer;
+  transition:.3s;
+}
+
+.bot-test:hover {
+  color:#050711;
+  background:var(--cyan);
+  box-shadow:0 0 20px rgba(0,234,255,.25);
+}
+
+.bot-reset {
+  min-width:44px;
+  border:1px solid rgba(168,85,255,.4);
+  border-radius:6px;
+  color:#d9baff;
+  background:rgba(168,85,255,.08);
+  cursor:pointer;
+  font-size:18px;
+  transition:.3s;
+}
+
+.bot-reset:hover {
+  background:var(--purple);
+  color:white;
+}
+
+.bot-counter {
+  margin-top:10px;
+  color:#8499b3;
+  font:8px var(--tech);
+  text-align:right;
+}
+
+/* =====================================
+   08. FRASE DEL UNIVERSO
+===================================== */
+
+.bot-quote {
+  max-width:850px;
+  margin:80px auto 0;
+  padding:40px 20px;
+  text-align:center;
+  border-top:1px solid var(--line);
+}
+
+.bot-quote p {
+  font-size:clamp(17px,3vw,26px);
+  line-height:1.8;
+}
+
+.bot-quote span {
+  color:var(--cyan);
+}
+
+/* =====================================
+   09. SOLUCIONES
+===================================== */
+
+.feature-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:25px;
+  margin-top:50px;
+}
+
+.feature-card {
+  padding:30px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:linear-gradient(145deg,rgba(13,27,52,.85),rgba(5,9,22,.95));
+  transition:.4s;
+}
+
+.feature-card:hover {
+  transform:translateY(-7px);
+  border-color:var(--cyan);
+  box-shadow:0 15px 40px rgba(0,234,255,.1);
+}
+
+.feature-icon {
+  margin-bottom:20px;
+  color:var(--cyan);
+  font-size:30px;
+}
+
+.feature-card small {
+  color:var(--cyan);
+  font:8px var(--tech);
+  letter-spacing:1px;
+}
+
+.feature-card h3 {
+  margin:18px 0;
+  color:white;
+  font:600 14px var(--tech);
+}
+
+.feature-card p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+}
+
+/* =====================================
+   10. DEMOSTRACION ELENA
+===================================== */
+
+.demo-section {
+  position:relative;
+  overflow:hidden;
+  padding:110px 7%;
+  text-align:center;
+  background:radial-gradient(ellipse at center,rgba(0,85,255,.13),transparent 65%);
+}
+
+.demo-heading {
+  max-width:750px;
+  margin:30px auto;
+}
+
+.demo-heading h2 {
+  font:700 clamp(27px,4vw,45px)/1.4 var(--tech);
+}
+
+.demo-heading h2 span {
+  color:var(--cyan);
+}
+
+.demo-heading p {
+  margin-top:18px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+}
+
+.big-chat-button {
+  width:100%;
+  max-width:470px;
+  margin:35px auto;
+  padding:23px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:20px;
+  border:1px solid rgba(0,234,255,.4);
+  border-radius:10px;
+  background:linear-gradient(110deg,rgba(0,234,255,.1),rgba(168,85,255,.1));
+  color:white;
+  cursor:pointer;
+  transition:.4s;
+}
+
+.big-chat-button:hover {
+  transform:translateY(-5px);
+  box-shadow:0 0 35px rgba(0,234,255,.2);
+}
+
+.chat-orb {
+  color:var(--cyan);
+  font-size:30px;
+  animation:orbPulse 3s infinite;
+}
+
+@keyframes orbPulse {
+  50% { transform:scale(1.2); text-shadow:0 0 25px var(--cyan); }
+}
+
+.big-chat-button b {
+  display:block;
+  font:10px var(--tech);
+}
+
+.big-chat-button small {
+  display:block;
+  margin-top:7px;
+  color:var(--muted);
+  font-size:9px;
+}
+
+/* =====================================
+   11. ESTADISTICAS
+===================================== */
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+  text-align:center;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  background:rgba(0,234,255,.02);
+}
+
+.stats strong {
+  color:var(--cyan);
+  font:700 clamp(35px,5vw,55px) var(--tech);
+}
+
+.stats span {
+  font:15px var(--tech);
+}
+
+.stats p {
+  margin-top:10px;
+  color:var(--muted);
+  font-size:11px;
+}
+
+/* =====================================
+   12. CIERRE
+===================================== */
+
+.closing {
+  padding:100px 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:35px;
+  border-bottom:1px solid var(--line);
+}
+
+.closing h2 {
+  margin-top:22px;
+  font:700 clamp(24px,4vw,39px)/1.5 var(--tech);
+}
+
+/* =====================================
+   13. FOOTER
+===================================== */
+
+footer {
+  padding:35px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:25px;
+  background:rgba(0,0,0,.25);
+}
+
+footer p {
+  color:#8193ac;
+  font-size:10px;
+}
+
+footer > a:last-child {
+  color:var(--cyan);
+  font-size:11px;
+  text-decoration:none;
+}
+
+/* =====================================
+   14. CHAT DE ELENA
+===================================== */
+
+.chat-overlay {
+  position:fixed;
+  inset:0;
+  z-index:200;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+  background:rgba(0,0,0,.8);
+  backdrop-filter:blur(12px);
+}
+
+.chat-overlay.active {
+  display:flex;
+  animation:overlayIn .25s ease;
+}
+
+@keyframes overlayIn {
+  from { opacity:0; }
+  to { opacity:1; }
+}
+
+.chat-window {
+  width:100%;
+  max-width:440px;
+  max-height:90vh;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  border:1px solid rgba(0,234,255,.4);
+  border-radius:15px;
+  background:#080e20;
+  box-shadow:0 0 50px rgba(0,100,255,.2);
+}
+
+.chat-header {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:17px;
+  border-bottom:1px solid var(--line);
+  background:rgba(0,234,255,.05);
+}
+
+.elena-avatar {
+  width:43px;
+  height:43px;
+  display:grid;
+  place-items:center;
+  border:1px solid var(--cyan);
+  border-radius:50%;
+  color:var(--cyan);
+  background:rgba(0,234,255,.1);
+  font:700 19px var(--tech);
+}
+
+.chat-header h3 {
+  font:600 14px var(--tech);
+}
+
+.chat-header h3 i {
+  color:var(--cyan);
+  font-style:normal;
+}
+
+.chat-header p {
+  margin-top:5px;
+  color:var(--muted);
+  font-size:9px;
+}
+
+.online {
+  margin-left:auto;
+  color:var(--green);
+  font:8px var(--tech);
+}
+
+.close-chat {
+  width:30px;
+  height:30px;
+  border:0;
+  background:transparent;
+  color:white;
+  font-size:25px;
+  cursor:pointer;
+}
+
+.chat-context {
+  display:flex;
+  gap:12px;
+  padding:14px;
+  border-bottom:1px solid var(--line);
+}
+
+.chat-context b {
+  font-size:11px;
+}
+
+.chat-context small {
+  display:block;
+  margin-top:5px;
+  color:var(--muted);
+  font-size:9px;
+}
+
+.chat-messages {
+  min-height:180px;
+  max-height:330px;
+  overflow-y:auto;
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+.message {
+  display:flex;
+  align-items:flex-start;
+  gap:9px;
+}
+
+.message.user {
+  justify-content:flex-end;
+}
+
+.message-avatar {
+  width:27px;
+  height:27px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  color:#050711;
+  background:var(--cyan);
+  font:10px var(--tech);
+}
+
+.message.user .message-avatar {
+  order:2;
+  color:white;
+  background:var(--purple);
+}
+
+.bubble {
+  max-width:85%;
+  padding:12px 14px;
+  border:1px solid rgba(0,234,255,.2);
+  border-radius:10px;
+  background:rgba(0,234,255,.07);
+  color:#dcecff;
+  font-size:12px;
+  line-height:1.7;
+  overflow-wrap:anywhere;
+}
+
+.message.user .bubble {
+  background:rgba(168,85,255,.12);
+  border-color:rgba(168,85,255,.3);
+}
+
+.quick-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  padding:10px 15px;
+}
+
+.quick-actions button {
+  padding:9px 11px;
+  border:1px solid rgba(0,234,255,.3);
+  border-radius:20px;
+  color:var(--cyan);
+  background:rgba(0,234,255,.04);
+  font-size:9px;
+  cursor:pointer;
+}
+
+.chat-input {
+  display:flex;
+  gap:8px;
+  padding:12px;
+  border-top:1px solid var(--line);
+}
+
+.chat-input input {
+  flex:1;
+  min-width:0;
+  padding:13px;
+  border:1px solid rgba(0,234,255,.25);
+  border-radius:7px;
+  outline:none;
+  color:white;
+  background:rgba(0,0,0,.3);
+  font-size:12px;
+}
+
+.chat-input input:focus {
+  border-color:var(--cyan);
+}
+
+.chat-input button {
+  width:45px;
+  border:0;
+  border-radius:7px;
+  color:#050711;
+  background:var(--cyan);
+  font-size:19px;
+  cursor:pointer;
+}
+
+.chat-disclaimer {
+  padding:10px;
+  text-align:center;
+  color:#8193ac;
+  font:8px var(--tech);
+}
+
+/* =====================================
+   15. VISOR DE IMAGENES
+===================================== */
+
+.image-viewer {
+  position:fixed;
+  inset:0;
+  z-index:300;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:25px;
+  background:rgba(0,0,0,.94);
+  backdrop-filter:blur(15px);
+}
+
+.image-viewer.active {
+  display:flex;
+  animation:overlayIn .25s ease;
+}
+
+.image-viewer img {
+  max-width:min(100%,1000px);
+  max-height:85vh;
+  object-fit:contain;
+  border:1px solid rgba(0,234,255,.4);
+  border-radius:10px;
+  box-shadow:0 0 50px rgba(0,234,255,.15);
+}
+
+.viewer-close {
+  position:absolute;
+  top:20px;
+  right:25px;
+  width:45px;
+  height:45px;
+  border:1px solid var(--cyan);
+  border-radius:50%;
+  background:#081326;
+  color:var(--cyan);
+  font-size:26px;
+  cursor:pointer;
+}
+
+/* =====================================
+   16. ANIMACIONES DE ENTRADA
+===================================== */
+
+.reveal {
+  opacity:0;
+  transform:translateY(25px);
+  transition:opacity .8s ease,transform .8s ease;
+}
+
+.reveal.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* =====================================
+   17. RESPONSIVE
+===================================== */
+
+@media(max-width:1050px) {
+  .hero {
+    padding:75px 5%;
+  }
+
+  .bot-grid {
+    max-width:750px;
+    grid-template-columns:1fr;
+  }
+
+  .feature-grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:760px) {
+  .topbar {
+    flex-wrap:wrap;
+  }
+
+  .menu-toggle {
+    display:block;
+    order:3;
+  }
+
+  .topbar nav {
+    display:none;
+    order:4;
+    width:100%;
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+  }
+
+  .topbar nav.open {
+    display:flex;
+  }
+
+  .topbar nav a {
+    padding:13px 5px;
+  }
+
+  .top-cta {
+    margin-left:auto;
+  }
+
+  .hero {
+    grid-template-columns:1fr;
+    text-align:center;
+    padding:65px 7%;
+  }
+
+  .hero-copy {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+
+  .hero-art {
+    min-height:400px;
+  }
+
+  .hero-image-wrap {
+    height:340px;
+  }
+
+  .orbit {
+    width:340px;
+  }
+
+  .trust-row {
+    justify-content:center;
+  }
+
+  .closing {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+}
+
+@media(max-width:600px) {
+  .section,
+  .demo-section,
+  .bot-universe {
+    padding:75px 5%;
+  }
+
+  .bot-grid {
+    gap:25px;
+  }
+
+  .bot-card {
+    padding:17px;
+  }
+
+  .bot-showcase {
+    grid-template-columns:90px minmax(0,1fr);
+    gap:11px;
+  }
+
+  .bot-image {
+    height:125px;
+  }
+
+  .bot-chat {
+    height:205px;
+    min-height:205px;
+  }
+
+  .web-image {
+    height:170px;
+  }
+
+  .feature-grid {
+    grid-template-columns:1fr;
+  }
+
+  .stats {
+    grid-template-columns:1fr;
+    gap:40px;
+  }
+
+  footer {
+    flex-direction:column;
+    align-items:flex-start;
+  }
+}
+
+@media(max-width:380px) {
+  .top-cta {
+    display:none;
+  }
+
+  .bot-card {
+    padding:12px;
+  }
+
+  .bot-showcase {
+    grid-template-columns:75px minmax(0,1fr);
+    gap:8px;
+  }
+
+  .bot-image {
+    height:110px;
+  }
+
+  .hero h1 {
+    font-size:34px;
+  }
+}
+
+/* =====================================
+   18. ACCESIBILIDAD
+===================================== */
+
+@media(prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    animation:none!important;
+    transition:none!important;
+    scroll-behavior:auto!important;
+  }
+
+  .reveal,
+  .bot-card {
+    opacity:1!important;
+    transform:none!important;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="digital-bg"></div>
+<div class="digital-glow"></div>
+<div id="particles"></div>
+<div class="noise"></div>
+<div class="progress" id="progress"></div>
+
+<!-- =====================================
+     HEADER
+===================================== -->
+
+<header class="topbar">
+
+  <a class="brand" href="index.html">
+    <span class="brand-mark">F</span>
+    <span>
+      <b>FERENA</b>
+      <small>VENDE MÁS. CON INTELIGENCIA.</small>
+    </span>
+  </a>
+
+  <button class="menu-toggle" id="menuToggle"
+          aria-label="Abrir menú"
+          aria-expanded="false">☰</button>
+
+  <nav id="nav">
+    <a href="index.html">Inicio</a>
+    <a href="secciones/inteligencia.html">Inteligencia</a>
+    <a href="secciones/catalogo.html">catalogo</a>
+    <a href="#soluciones">Soluciones</a>
+    <a href="secciones/contacto.html">Contacto</a>
+  </nav>
+
+  <a class="top-cta" href="#demo">
+    TU NEGOCIO EN MODO IA ↗
+  </a>
+
+</header>
+
+<main>
+
+<!-- =====================================
+     HERO
+===================================== -->
+
+<section class="hero">
+
+  <div class="hero-copy reveal">
+
+    <div class="eyebrow">
+      <i class="pulse-dot"></i>
+      DIGITAL INTELLIGENCE EXPERIENCE
+    </div>
+
+    <h1>
+      EL FUTURO<br>
+      DE TUS VENTAS<br>
+      <em>ES AHORA.</em>
+    </h1>
+
+    <p class="lead">
+      Tu negocio merece algo más que una página web.
+      Con FERENA puedes integrar vendedores inteligentes
+      que conocen tus productos, atienden a tus clientes
+      y convierten conversaciones en oportunidades.
+    </p>
+
+    <div class="hero-actions">
+      <a class="btn-primary" href="../secciones/catalogo.html">
+        EXPLORAR TIENDA WEB ↗
+      </a>
+
+      <a class="text-link" href="#soluciones">
+        Descubre la tecnología →
+      </a>
+    </div>
+
+    <div class="trust-row">
+      <span><i class="pulse-dot"></i> IA CONVERSACIONAL</span>
+      <span>◈ AUTOMATIZACIÓN</span>
+      <span>⌁ EXPERIENCIAS DIGITALES</span>
+    </div>
+
+  </div>
+
+  <div class="hero-art reveal">
+
+    <div class="orbit"></div>
+    <div class="orbit two"></div>
+
+    <div class="hero-image-wrap">
+      <img src="assets/img/ferena-hero.png"
+           alt="Inteligencia artificial de FERENA"
+           fetchpriority="high">
+    </div>
+
+    <div class="floating-tag tag-top">
+      ◉ SISTEMA <b>FERENA</b>
+    </div>
+
+    <div class="floating-tag tag-bottom">
+      ✧ INTELIGENCIA DIGITAL
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =====================================
+     TICKER
+===================================== -->
+
+<section class="ticker">
+  <div class="ticker-track">
+    <span>✳</span> INTELIGENCIA ARTIFICIAL
+    <span>✳</span> VENDEDORES DIGITALES
+    <span>✳</span> AUTOMATIZACIÓN
+    <span>✳</span> EXPERIENCIAS A MEDIDA
+    <span>✳</span> VENTAS 24/7
+    <span>✳</span> INTELIGENCIA ARTIFICIAL
+    <span>✳</span> VENDEDORES DIGITALES
+    <span>✳</span> AUTOMATIZACIÓN
+    <span>✳</span> EXPERIENCIAS A MEDIDA
+    <span>✳</span> VENTAS 24/7
+  </div>
+</section>
+
+<!-- =====================================
+     VENDEBOTS
+===================================== -->
+
+<section class="bot-universe" id="vendebots">
+
+  <div class="section-heading reveal">
+
+    <div class="kicker">◈ FERENA / MULTIVERSE 2026</div>
+
+    <h2>
+      UN UNIVERSO DE<br>
+      <span>VENDEDORES INTELIGENTES.</span>
+    </h2>
+
+    <p>
+      Cada empresa tiene necesidades diferentes.
+      Por eso creamos vendedores digitales especializados
+      que conocen su sector, conversan con sus clientes
+      y presentan sus productos y servicios.
+    </p>
+
+  </div>
+
+  <div class="bot-grid" id="botGrid">
+
+    <!-- LAS 8 TARJETAS SE GENERAN CON JAVASCRIPT -->
+
+  </div>
+
+  <div class="bot-quote reveal">
+    <p>
+      Cada negocio tiene su propio universo.
+      <span>FERENA le da una inteligencia para explorarlo.</span>
+    </p>
+  </div>
+
+</section>
+
+<!-- =====================================
+     SOLUCIONES
+===================================== -->
+
+<section class="section" id="soluciones">
+
+  <div class="section-heading reveal">
+
+    <div class="kicker">01 / TECNOLOGÍA CON PROPÓSITO</div>
+
+    <h2>
+      TU NEGOCIO.<br>
+      <span>TU INTELIGENCIA.</span>
+    </h2>
+
+    <p>
+      Una experiencia digital que combina diseño,
+      automatización y conocimiento empresarial.
+    </p>
+
+  </div>
+
+  <div class="feature-grid">
+
+    <article class="feature-card reveal">
+      <div class="feature-icon">⌘</div>
+      <small>01 — INTELIGENCIA</small>
+      <h3>Vendedores inteligentes</h3>
+      <p>
+        Asistentes que responden preguntas,
+        recomiendan productos y orientan a tus clientes.
+      </p>
+    </article>
+
+    <article class="feature-card reveal">
+      <div class="feature-icon">⬡</div>
+      <small>02 — AUTOMATIZACIÓN</small>
+      <h3>Atención continua</h3>
+      <p>
+        Organiza solicitudes, recibe consultas
+        y facilita la atención incluso fuera del horario laboral.
+      </p>
+    </article>
+
+    <article class="feature-card reveal">
+      <div class="feature-icon">◈</div>
+      <small>03 — PERSONALIZACIÓN</small>
+      <h3>Entrenado para tu negocio</h3>
+      <p>
+        Define el catálogo, los servicios,
+        el tono de comunicación y los objetivos de tu vendedor.
+      </p>
+    </article>
+
+    <article class="feature-card reveal">
+      <div class="feature-icon">◎</div>
+      <small>04 — DISEÑO</small>
+      <h3>Experiencias web</h3>
+      <p>
+        Sitios profesionales donde el diseño y
+        la inteligencia trabajan juntos.
+      </p>
+    </article>
+
+    <article class="feature-card reveal">
+      <div class="feature-icon">⌁</div>
+      <small>05 — CONECTIVIDAD</small>
+      <h3>Integración digital</h3>
+      <p>
+        Prepara tu plataforma para integrar
+        formularios, canales de atención y servicios externos.
+      </p>
+    </article>
+
+    <article class="feature-card reveal">
+      <div class="feature-icon">✳</div>
+      <small>06 — EVOLUCIÓN</small>
+      <h3>Una plataforma adaptable</h3>
+      <p>
+        Comienza con una solución y amplía
+        sus funciones conforme crece tu empresa.
+      </p>
+    </article>
+
+  </div>
+
+</section>
+
+<!-- =====================================
+     DEMO ELENA
+===================================== -->
+
+<section class="demo-section" id="demo">
+
+  <div class="section-heading reveal">
+
+    <div class="kicker">02 / EXPERIMENTA FERENA</div>
+
+    <h2>
+      CONOCE A <span>ELENA.</span>
+    </h2>
+
+    <p>
+      Tu primer contacto con FERENA.
+      Cuéntale qué hace tu negocio y descubre
+      cómo se podría construir tu propio vendedor digital.
+    </p>
+
+  </div>
+
+  <button class="big-chat-button" id="openChat">
+    <span class="chat-orb">✳</span>
+    <span>
+      <b>INICIAR CONVERSACIÓN</b>
+      <small>ELENA ESTÁ LISTA PARA CONOCER TU NEGOCIO</small>
+    </span>
+    <span>↗</span>
+  </button>
+
+  <p style="color:var(--muted);font-size:10px;">
+    DEMOSTRACIÓN INTERACTIVA
+  </p>
+
+</section>
+
+<!-- =====================================
+     ESTADISTICAS
+===================================== -->
+
+<section class="section stats reveal">
+
+  <div>
+    <strong data-count="24">0</strong><span>/7</span>
+    <p>Diseñado para atención continua</p>
+  </div>
+
+  <div>
+    <strong data-count="8">0</strong>
+    <p>Especialidades de demostración</p>
+  </div>
+
+  <div>
+    <strong data-count="10">0</strong>
+    <p>Interacciones por demostración</p>
+  </div>
+
+</section>
+
+<!-- =====================================
+     CIERRE
+===================================== -->
+
+<section class="closing reveal">
+
+  <div>
+    <div class="kicker">03 / CONSTRUYE LO QUE SIGUE</div>
+
+    <h2>
+      TU PRÓXIMO CLIENTE<br>
+      PUEDE ESTAR A UNA<br>
+      CONVERSACIÓN.
+    </h2>
+  </div>
+
+  <a class="btn-primary" href="secciones/contacto.html">
+    HABLEMOS DE TU PROYECTO ↗
+  </a>
+
+</section>
+
+</main>
+
+<!-- =====================================
+     FOOTER
+===================================== -->
+
+<footer>
+
+  <a class="brand" href="index.html">
+    <span class="brand-mark">F</span>
+    <span>
+      <b>FERENA</b>
+      <small>VENDE MÁS. CON INTELIGENCIA.</small>
+    </span>
+  </a>
+
+  <p>© 2026 FERENA. Tecnología para conversaciones extraordinarias.</p>
+
+  <a href="secciones/contacto.html">CONTACTO ↗</a>
+
+</footer>
+
+<!-- =====================================
+     CHAT ELENA
+===================================== -->
+
+<div class="chat-overlay" id="chatOverlay" aria-hidden="true">
+
+  <section class="chat-window" role="dialog"
+           aria-modal="true" aria-labelledby="chatTitle">
+
+    <header class="chat-header">
+
+      <div class="elena-avatar">E</div>
+
+      <div>
+        <h3 id="chatTitle">Elena <i>✓</i></h3>
+        <p>IA de FERENA · Demostración</p>
+      </div>
+
+      <span class="online">● EN LÍNEA</span>
+
+      <button class="close-chat" id="closeChat"
+              aria-label="Cerrar chat">×</button>
+
+    </header>
+
+    <div class="chat-context">
+      <span>✳</span>
+      <div>
+        <b>Vamos a conocer tu negocio.</b>
+        <small>Cuéntame qué vendes y qué necesitas.</small>
+      </div>
+    </div>
+
+    <div class="chat-messages" id="chatMessages" aria-live="polite">
+
+      <div class="message bot">
+        <span class="message-avatar">E</span>
+        <div class="bubble">
+          ¡Hola! Soy Elena, la inteligencia digital de FERENA. ✨
+          <br><br>
+          ¿Cómo se llama tu negocio y qué productos o servicios ofrece?
+        </div>
+      </div>
+
+    </div>
+
+    <div class="quick-actions" id="quickActions">
+      <button type="button" data-action="training">✧ Entrenar mi Vendebot</button>
+      <button type="button" data-action="example">▤ Ver ejemplo</button>
+      <button type="button" data-action="privacy">⬡ Privacidad</button>
+    </div>
+
+    <form class="chat-input" id="chatForm">
+      <input id="chatInput" autocomplete="off"
+             placeholder="Escribe tu mensaje..."
+             aria-label="Mensaje para Elena">
+      <button type="submit" aria-label="Enviar">↗</button>
+    </form>
+
+    <div class="chat-disclaimer">
+      DEMOSTRACIÓN LOCAL
+    </div>
+
+  </section>
+
+</div>
+
+<!-- =====================================
+     VISOR DE IMAGENES
+===================================== -->
+
+<div class="image-viewer" id="imageViewer"
+     aria-hidden="true">
+
+  <button class="viewer-close" id="viewerClose"
+          aria-label="Cerrar imagen">×</button>
+
+  <img src="" alt="Imagen ampliada" id="viewerImage">
+
+</div>
+
+<!-- =====================================
+     MOTOR ORIGINAL DE ELENA
+===================================== -->
+
+<script src="ferenia.js" defer></script>
+
+<!-- =====================================
+     MOTOR DE VENDEBOTS
+===================================== -->
+
+<script>
+
+"use strict";
+
+/* =====================================
+   01. BASE DE DATOS DE VENDEBOTS
+===================================== */
+
+const bots = [
+
+{
+ id:"farmacia",
+ name:"FARMA BOT",
+ code:"BOT_001 / HEALTH",
+ icon:"✚",
+ description:"Asesor digital para farmacias, cuidado personal y productos de salud.",
+ avatar:"F",
+ image:"../assets/img_3/pic01.jpg",
+ web:"../assets/img_3/pic02.png",
+ caption:"Farmacia inteligente",
+ questions:[
+  "Busco un producto para cuidado personal.",
+  "¿Tienen productos de higiene?",
+  "Quiero conocer sus categorías.",
+  "¿Puedo consultar disponibilidad?",
+  "¿Tienen productos para la piel?",
+  "¿Cómo puedo conocer sus precios?",
+  "¿Puedo solicitar información por WhatsApp?",
+  "¿Qué opciones me recomiendas?",
+  "¿Cómo puedo hacer un pedido?",
+  "Quiero hablar con una persona."
+ ],
+ answers:[
+  "¡Claro! Tenemos diferentes categorías de cuidado personal. ¿Qué necesitas?",
+  "Puedes consultar artículos de higiene, protección y cuidado diario.",
+  "Contamos con categorías de higiene, dermocosmética y cuidado personal.",
+  "Puedo orientarte para consultar la disponibilidad con el establecimiento.",
+  "Podemos revisar opciones de cuidado de la piel según tu interés.",
+  "Los precios dependen del producto. Podemos preparar una consulta.",
+  "Puedes utilizar el canal de contacto del negocio para solicitar información.",
+  "Primero podemos conocer qué producto necesitas.",
+  "Puedo orientarte sobre el proceso de solicitud de un pedido.",
+  "¡Por supuesto! Podemos canalizar tu consulta con el personal."
+ ]
+},
+
+{
+ id:"restaurante",
+ name:"FOOD BOT",
+ code:"BOT_002 / FOOD",
+ icon:"♨",
+ description:"Asistente gastronómico para menús, recomendaciones y solicitudes de pedidos.",
+ avatar:"F",
+ image:"../assets/img_3/pic03.png",
+ web:"../assets/img_3/pic04.png",
+ caption:"Restaurante digital",
+ questions:[
+  "¿Qué me recomiendas para comer?",
+  "Quiero conocer el menú.",
+  "¿Tienen opciones vegetarianas?",
+  "¿Qué bebidas ofrecen?",
+  "¿Tienen servicio para llevar?",
+  "¿Puedo conocer los precios?",
+  "¿Qué postres tienen?",
+  "¿Puedo reservar una mesa?",
+  "¿Dónde se encuentran?",
+  "Quiero realizar un pedido."
+ ],
+ answers:[
+  "¡Bienvenido! Puedo ayudarte a descubrir nuestras opciones gastronómicas.",
+  "Nuestro menú puede organizarse por entradas, platos fuertes y bebidas.",
+  "Podemos mostrar las opciones vegetarianas disponibles en el establecimiento.",
+  "Hay diferentes categorías de bebidas que puedes consultar en nuestro menú.",
+  "Puedo orientarte sobre las opciones de servicio para llevar.",
+  "Los precios pueden consultarse en el catálogo del restaurante.",
+  "¡También podemos explorar las opciones de postres!",
+  "Puedo ayudarte a solicitar una reserva.",
+  "Puedes consultar la ubicación en nuestra sección de contacto.",
+  "Vamos a recopilar los detalles de tu pedido."
+ ]
+},
+
+{
+ id:"moda",
+ name:"MODA BOT",
+ code:"BOT_003 / FASHION",
+ icon:"◇",
+ description:"Asesor digital de moda, prendas, estilos y combinaciones.",
+ avatar:"S",
+ image:"../assets/img_3/pic05.png",
+ web:"../assets/img_3/pic06.png",
+ caption:"Tienda de moda",
+ questions:[
+  "Busco un outfit para una ocasión especial.",
+  "¿Qué colores combinan?",
+  "Quiero ropa casual.",
+  "¿Tienen diferentes tallas?",
+  "Busco algo elegante.",
+  "¿Qué accesorios recomiendas?",
+  "¿Tienen ropa para hombre?",
+  "¿Cómo puedo conocer el catálogo?",
+  "¿Puedo consultar los precios?",
+  "Quiero hacer una compra."
+ ],
+ answers:[
+  "¡Vamos a crear un estilo que se adapte a tu ocasión!",
+  "Podemos combinar tonos neutros con colores que destaquen.",
+  "Podemos explorar prendas cómodas y versátiles.",
+  "Las tallas disponibles dependen de cada modelo.",
+  "Podemos buscar un conjunto elegante y moderno.",
+  "Los accesorios pueden complementar perfectamente tu outfit.",
+  "Podemos organizar el catálogo por colecciones.",
+  "El catálogo puede mostrar fotografías y características de cada prenda.",
+  "Puedes consultar los precios de cada producto.",
+  "Te puedo orientar sobre el proceso de compra."
+ ]
+},
+
+{
+ id:"clinica",
+ name:"CLINIC BOT",
+ code:"BOT_004 / MEDICAL",
+ icon:"⚕",
+ description:"Recepcionista digital para consultorios, clínicas y servicios profesionales.",
+ avatar:"C",
+ image:"../assets/img_3/pic07.png",
+ web:"../assets/img_3/pic08.png",
+ caption:"Clínica profesional",
+ questions:[
+  "Quiero solicitar una cita.",
+  "¿Qué especialidades ofrecen?",
+  "¿Cuáles son sus horarios?",
+  "¿Dónde está ubicada la clínica?",
+  "¿Puedo consultar los servicios?",
+  "¿Cómo contacto a recepción?",
+  "¿Puedo cambiar una cita?",
+  "¿Qué documentos necesito?",
+  "¿Puedo solicitar información?",
+  "Quiero hablar con recepción."
+ ],
+ answers:[
+  "Puedo orientarte sobre el proceso de solicitud de una cita.",
+  "Las especialidades pueden consultarse en el catálogo de servicios.",
+  "Los horarios deben confirmarse directamente con recepción.",
+  "Puedes consultar la dirección en nuestra sección de contacto.",
+  "Puedo mostrarte las categorías de servicios disponibles.",
+  "Podemos canalizarte con el personal de recepción.",
+  "Puedo orientarte sobre cómo solicitar un cambio de cita.",
+  "Los requisitos dependen del servicio que solicites.",
+  "Con gusto puedo ayudarte a organizar tu consulta.",
+  "Te ayudaremos a contactar con el personal de la clínica."
+ ]
+},
+
+{
+ id:"hotel",
+ name:"HOTEL BOT",
+ code:"BOT_005 / HOSPITALITY",
+ icon:"⌂",
+ description:"Conserje digital para hoteles, habitaciones, reservas y atención a huéspedes.",
+ avatar:"H",
+ image:"../assets/img_3/pic09.png",
+ web:"../assets/img_3/pic10.png",
+ caption:"Hotel inteligente",
+ questions:[
+  "Quiero conocer las habitaciones.",
+  "¿Tienen habitaciones dobles?",
+  "¿Qué servicios ofrecen?",
+  "¿Cuál es el horario de entrada?",
+  "¿Tienen estacionamiento?",
+  "¿Dónde está el hotel?",
+  "¿Puedo consultar las tarifas?",
+  "¿Cómo hago una reserva?",
+  "¿Aceptan diferentes formas de pago?",
+  "Quiero contactar con recepción."
+ ],
+ answers:[
+  "¡Bienvenido! Podemos explorar las habitaciones disponibles.",
+  "Podemos consultar las características de cada habitación.",
+  "Los servicios y amenidades pueden mostrarse en nuestro catálogo.",
+  "El horario de entrada debe confirmarse con recepción.",
+  "Puedes consultar los servicios de estacionamiento del establecimiento.",
+  "La ubicación está disponible en nuestra sección de contacto.",
+  "Las tarifas dependen de las fechas y el tipo de habitación.",
+  "Puedo orientarte sobre el proceso de reserva.",
+  "Los métodos de pago deben confirmarse directamente con el hotel.",
+  "¡Con gusto! Podemos canalizarte con recepción."
+ ]
+},
+
+{
+ id:"inmobiliaria",
+ name:"PROPERTY BOT",
+ code:"BOT_006 / REAL ESTATE",
+ icon:"⌂",
+ description:"Asesor para inmobiliarias, propiedades, departamentos y solicitudes de visita.",
+ avatar:"P",
+ image:"assets/img/bots/property-bot.png",
+ web:"assets/img/webs/property-web.jpg",
+ caption:"Inmobiliaria digital",
+ questions:[
+  "Busco una casa en venta.",
+  "¿Tienen departamentos?",
+  "Busco una propiedad para rentar.",
+  "¿Puedo conocer las fotografías?",
+  "¿Qué zonas manejan?",
+  "¿Puedo consultar precios?",
+  "Quiero conocer los detalles.",
+  "¿Puedo solicitar una visita?",
+  "¿Qué documentos necesito?",
+  "Quiero hablar con un asesor."
+ ],
+ answers:[
+  "¡Con gusto! Podemos explorar las propiedades disponibles.",
+  "Podemos consultar los departamentos registrados en el catálogo.",
+  "Puedo ayudarte a identificar las opciones de renta.",
+  "Cada propiedad puede incluir su galería fotográfica.",
+  "Podemos organizar las propiedades por zona.",
+  "Los precios se consultan en cada ficha inmobiliaria.",
+  "Puedo mostrarte características y detalles de la propiedad.",
+  "Podemos recopilar tus datos para solicitar una visita.",
+  "Los requisitos dependen de cada operación inmobiliaria.",
+  "Te podemos canalizar con un asesor."
+ ]
+},
+
+{
+ id:"automotriz",
+ name:"AUTO BOT",
+ code:"BOT_007 / AUTOMOTIVE",
+ icon:"⚙",
+ description:"Asesor digital para agencias, vehículos, servicios y atención automotriz.",
+ avatar:"A",
+ image:"assets/img/bots/auto-bot.png",
+ web:"assets/img/webs/auto-web.jpg",
+ caption:"Agencia automotriz",
+ questions:[
+  "Busco un automóvil.",
+  "¿Qué modelos tienen?",
+  "¿Puedo conocer las características?",
+  "¿Tienen vehículos seminuevos?",
+  "¿Puedo consultar precios?",
+  "¿Ofrecen financiamiento?",
+  "Quiero conocer las fotografías.",
+  "¿Puedo solicitar una prueba de manejo?",
+  "¿Dónde está la agencia?",
+  "Quiero contactar a un vendedor."
+ ],
+ answers:[
+  "¡Bienvenido! Vamos a explorar las opciones de vehículos.",
+  "Podemos organizar los modelos por categoría.",
+  "Cada vehículo puede tener una ficha con sus características.",
+  "Podemos consultar el inventario de seminuevos.",
+  "Los precios dependen del modelo y sus condiciones.",
+  "Las opciones de financiamiento deben confirmarse con la agencia.",
+  "Podemos mostrar una galería de cada vehículo.",
+  "Puedo ayudarte a solicitar información para una prueba de manejo.",
+  "La dirección está disponible en la sección de contacto.",
+  "Te puedo canalizar con un asesor comercial."
+ ]
+},
+
+{
+ id:"tecnologia",
+ name:"TECH BOT",
+ code:"BOT_008 / TECHNOLOGY",
+ icon:"⌘",
+ description:"Asesor para tiendas tecnológicas, electrónica, accesorios y productos digitales.",
+ avatar:"T",
+ image:"assets/img/bots/tech-bot.png",
+ web:"assets/img/webs/tech-web.jpg",
+ caption:"Tienda tecnológica",
+ questions:[
+  "Busco un teléfono.",
+  "¿Qué accesorios tienen?",
+  "Quiero conocer las computadoras.",
+  "¿Tienen productos en oferta?",
+  "¿Puedo consultar especificaciones?",
+  "¿Cómo comparo modelos?",
+  "¿Tienen garantía?",
+  "¿Puedo consultar disponibilidad?",
+  "¿Cómo puedo realizar un pedido?",
+  "Quiero contactar con ventas."
+ ],
+ answers:[
+  "¡Claro! Podemos explorar los teléfonos disponibles.",
+  "Tenemos distintas categorías de accesorios para consultar.",
+  "Podemos organizar las computadoras por características.",
+  "Las promociones deben confirmarse en el catálogo actualizado.",
+  "Cada producto puede mostrar sus especificaciones técnicas.",
+  "Podemos comparar características para facilitar tu decisión.",
+  "Las condiciones de garantía dependen de cada producto.",
+  "La disponibilidad debe confirmarse con el establecimiento.",
+  "Puedo orientarte sobre el proceso de pedido.",
+  "Te puedo canalizar con el área de ventas."
+ ]
+}
+
+];
+
+/* =====================================
+   02. CONSTRUCCION AUTOMATICA
+===================================== */
+
+const botGrid = document.getElementById("botGrid");
+
+function createBotCard(bot) {
+
+ const article = document.createElement("article");
+ article.className = "bot-card";
+ article.dataset.id = bot.id;
+
+ article.innerHTML = `
+  <div class="bot-top">
+    <div class="bot-icon">${bot.icon}</div>
+    <span class="bot-code">${bot.code}</span>
+  </div>
+
+  <h3>${bot.name}</h3>
+
+  <p class="bot-description">${bot.description}</p>
+
+  <div class="bot-status">
+    <i></i> DEMOSTRACIÓN DISPONIBLE
+  </div>
+
+  <div class="bot-showcase">
+
+    <div class="bot-portrait">
+
+      <div class="bot-image" data-image="${bot.image}">
+        <img src="${bot.image}"
+             alt="Personaje ${bot.name}"
+             loading="lazy">
+      </div>
+
+      <small>IDENTIDAD<br>DEL VENDEDOR</small>
+
+    </div>
+
+    <div class="bot-conversation">
+
+      <div class="chat-title">
+        CONVERSACIÓN INTERACTIVA
+      </div>
+
+      <div class="bot-chat" id="chat-${bot.id}">
+
+        <div class="chat-line bot">
+          <span class="chat-avatar">${bot.avatar}</span>
+          <div class="chat-bubble">
+            ¡Hola! Soy ${bot.name}. Estoy listo para ayudarte.
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="bot-web-preview">
+
+    <div class="preview-title">EXPERIENCIA WEB DEL NEGOCIO</div>
+
+    <div class="web-image" data-image="${bot.web}">
+      <img src="${bot.web}"
+           alt="Diseño web ${bot.caption}"
+           loading="lazy">
+    </div>
+
+    <div class="preview-caption">${bot.caption}</div>
+
+  </div>
+
+  <div class="bot-actions">
+
+    <button class="bot-test" type="button"
+            data-start="${bot.id}">
+      INICIAR 10 INTERACCIONES ↗
+    </button>
+
+    <button class="bot-reset" type="button"
+            data-reset="${bot.id}"
+            aria-label="Reiniciar conversación">
+      ↻
+    </button>
+
+  </div>
+
+  <div class="bot-counter" id="counter-${bot.id}">
+    0 / 10 INTERACCIONES
+  </div>
+ `;
+
+ return article;
+}
+
+bots.forEach(function(bot) {
+ botGrid.appendChild(createBotCard(bot));
+});
+
+/* =====================================
+   03. MOTOR DE CONVERSACIONES
+===================================== */
+
+const botStates = new Map();
+
+function addBotMessage(container,text,type,avatar) {
+
+ const line = document.createElement("div");
+ line.className = "chat-line " + type;
+
+ const icon = document.createElement("span");
+ icon.className = "chat-avatar";
+ icon.textContent = avatar;
+
+ const bubble = document.createElement("div");
+ bubble.className = "chat-bubble";
+ bubble.textContent = text;
+
+ if(type === "user") {
+   line.append(bubble,icon);
+ } else {
+   line.append(icon,bubble);
+ }
+
+ container.appendChild(line);
+ container.scrollTop = container.scrollHeight;
+}
+
+function resetBot(bot) {
+
+ const container = document.getElementById("chat-" + bot.id);
+ const counter = document.getElementById("counter-" + bot.id);
+ const button = document.querySelector('[data-start="' + bot.id + '"]');
+
+ if(!container) return;
+
+ container.replaceChildren();
+
+ addBotMessage(
+   container,
+   "¡Hola! Soy " + bot.name + ". ¿En qué puedo ayudarte?",
+   "bot",
+   bot.avatar
+ );
+
+ botStates.set(bot.id,{
+   step:0,
+   running:false,
+   timer:null
+ });
+
+ if(counter) {
+   counter.textContent = "0 / 10 INTERACCIONES";
+ }
+
+ if(button) {
+   button.disabled = false;
+   button.textContent = "INICIAR 10 INTERACCIONES ↗";
+ }
+
+}
+
+function startBot(bot) {
+
+ const container = document.getElementById("chat-" + bot.id);
+ const counter = document.getElementById("counter-" + bot.id);
+ const button = document.querySelector('[data-start="' + bot.id + '"]');
+
+ if(!container || !button) return;
+
+ let state = botStates.get(bot.id);
+
+ if(!state) {
+   resetBot(bot);
+   state = botStates.get(bot.id);
+ }
+
+ if(state.running) return;
+
+ if(state.step >= 10) {
+   resetBot(bot);
+   state = botStates.get(bot.id);
+ }
+
+ state.running = true;
+
+ button.disabled = true;
+ button.textContent = "CONVERSACIÓN EN CURSO...";
+
+ function nextExchange() {
+
+   const current = state.step;
+
+   if(current >= 10) {
+
+     state.running = false;
+     button.disabled = false;
+     button.textContent = "VOLVER A PROBAR ↗";
+
+     addBotMessage(
+       container,
+       "¡Gracias por conversar conmigo! Esta demostración ha terminado. Puedes reiniciarla cuando quieras.",
+       "bot",
+       bot.avatar
+     );
+
+     return;
+   }
+
+   addBotMessage(
+     container,
+     bot.questions[current],
+     "user",
+     "T"
+   );
+
+   const typing = document.createElement("div");
+   typing.className = "chat-line";
+
+   const avatar = document.createElement("span");
+   avatar.className = "chat-avatar";
+   avatar.textContent = bot.avatar;
+
+   const bubble = document.createElement("div");
+   bubble.className = "chat-bubble";
+
+   const dots = document.createElement("span");
+   dots.className = "typing";
+   dots.textContent = "•••";
+
+   bubble.appendChild(dots);
+   typing.append(avatar,bubble);
+   container.appendChild(typing);
+
+   container.scrollTop = container.scrollHeight;
+
+   state.timer = window.setTimeout(function() {
+
+     if(!typing.isConnected) return;
+
+     typing.remove();
+
+     addBotMessage(
+       container,
+       bot.answers[current],
+       "bot",
+       bot.avatar
+     );
+
+     state.step++;
+
+     if(counter) {
+       counter.textContent = state.step + " / 10 INTERACCIONES";
+     }
+
+     state.timer = window.setTimeout(nextExchange,550);
+
+   },700);
+
+ }
+
+ nextExchange();
+
+}
+
+/* INICIAR */
+
+document.addEventListener("click",function(event) {
+
+ const startButton = event.target.closest("[data-start]");
+
+ if(startButton) {
+
+   const bot = bots.find(function(item) {
+     return item.id === startButton.dataset.start;
+   });
+
+   if(bot) startBot(bot);
+
+   return;
+ }
+
+ const resetButton = event.target.closest("[data-reset]");
+
+ if(resetButton) {
+
+   const bot = bots.find(function(item) {
+     return item.id === resetButton.dataset.reset;
+   });
+
+   if(bot) {
+     const state = botStates.get(bot.id);
+
+     if(state && state.timer) {
+       clearTimeout(state.timer);
+     }
+
+     resetBot(bot);
+   }
+
+ }
+
+});
+
+/* ESTADO INICIAL */
+
+bots.forEach(resetBot);
+
+/* =====================================
+   04. VISOR DE IMAGENES
+===================================== */
+
+const viewer = document.getElementById("imageViewer");
+const viewerImage = document.getElementById("viewerImage");
+const viewerClose = document.getElementById("viewerClose");
+
+function openImage(src,alt) {
+
+ if(!src) return;
+
+ viewerImage.src = src;
+ viewerImage.alt = alt || "Imagen ampliada";
+
+ viewer.classList.add("active");
+ viewer.setAttribute("aria-hidden","false");
+
+ document.body.style.overflow = "hidden";
+}
+
+function closeImage() {
+
+ viewer.classList.remove("active");
+ viewer.setAttribute("aria-hidden","true");
+
+ viewerImage.removeAttribute("src");
+
+ document.body.style.overflow = "";
+
+}
+
+document.addEventListener("click",function(event) {
+
+ const imageBox = event.target.closest("[data-image]");
+
+ if(imageBox) {
+
+   const image = imageBox.querySelector("img");
+
+   openImage(
+     imageBox.dataset.image,
+     image ? image.alt : "Imagen FERENA"
+   );
+
+ }
+
+});
+
+viewerClose.addEventListener("click",closeImage);
+
+viewer.addEventListener("click",function(event) {
+
+ if(event.target === viewer) {
+   closeImage();
+ }
+
+});
+
+/* =====================================
+   05. MENU MOVIL
+===================================== */
+
+const menuToggle = document.getElementById("menuToggle");
+const nav = document.getElementById("nav");
+
+menuToggle.addEventListener("click",function() {
+
+ const opened = nav.classList.toggle("open");
+
+ menuToggle.textContent = opened ? "×" : "☰";
+ menuToggle.setAttribute("aria-expanded",String(opened));
+
+});
+
+nav.querySelectorAll("a").forEach(function(link) {
+
+ link.addEventListener("click",function() {
+
+   nav.classList.remove("open");
+   menuToggle.textContent = "☰";
+   menuToggle.setAttribute("aria-expanded","false");
+
+ });
+
+});
+
+/* =====================================
+   06. BARRA DE PROGRESO
+===================================== */
+
+const progressBar = document.getElementById("progress");
+
+function updateProgress() {
+
+ const doc = document.documentElement;
+ const max = doc.scrollHeight - window.innerHeight;
+
+ const value = max > 0
+   ? (window.scrollY / max) * 100
+   : 0;
+
+ progressBar.style.width = value + "%";
+
+}
+
+window.addEventListener("scroll",updateProgress,{passive:true});
+updateProgress();
+
+/* =====================================
+   07. APARICION DE SECCIONES
+===================================== */
+
+const revealElements = document.querySelectorAll(".reveal");
+const botCards = document.querySelectorAll(".bot-card");
+
+if("IntersectionObserver" in window) {
+
+ const revealObserver = new IntersectionObserver(function(entries,observer) {
+
+   entries.forEach(function(entry) {
+
+     if(entry.isIntersecting) {
+
+       entry.target.classList.add("visible");
+       observer.unobserve(entry.target);
+
+     }
+
+   });
+
+ },{threshold:.12});
+
+ revealElements.forEach(function(element) {
+   revealObserver.observe(element);
+ });
+
+ const botObserver = new IntersectionObserver(function(entries,observer) {
+
+   entries.forEach(function(entry) {
+
+     if(entry.isIntersecting) {
+
+       entry.target.classList.add("visible");
+       observer.unobserve(entry.target);
+
+     }
+
+   });
+
+ },{threshold:.08});
+
+ botCards.forEach(function(card,index) {
+
+   card.style.transitionDelay = (index % 2) * 100 + "ms";
+   botObserver.observe(card);
+
+ });
+
+} else {
+
+ revealElements.forEach(function(element) {
+   element.classList.add("visible");
+ });
+
+ botCards.forEach(function(card) {
+   card.classList.add("visible");
+ });
+
+}
+
+/* =====================================
+   08. ILUMINACION DE TARJETAS
+===================================== */
+
+if(window.matchMedia("(hover:hover)").matches) {
+
+ botCards.forEach(function(card) {
+
+   card.addEventListener("mousemove",function(event) {
+
+     const rect = card.getBoundingClientRect();
+
+     const x = event.clientX - rect.left;
+     const y = event.clientY - rect.top;
+
+     card.style.setProperty("--mx",x + "px");
+     card.style.setProperty("--my",y + "px");
+
+   });
+
+ });
+
+}
+
+/* =====================================
+   09. PARTICULAS
+===================================== */
+
+const particleContainer = document.getElementById("particles");
+
+if(!window.matchMedia("(prefers-reduced-motion:reduce)").matches) {
+
+ const amount = window.innerWidth < 600 ? 10 : 22;
+
+ for(let i=0;i<amount;i++) {
+
+   const particle = document.createElement("span");
+
+   particle.className = "particle";
+   particle.style.left = Math.random()*100 + "%";
+   particle.style.animationDuration = (15 + Math.random()*20) + "s";
+   particle.style.animationDelay = (-Math.random()*25) + "s";
+
+   particleContainer.appendChild(particle);
+
+ }
+
+}
+
+/* =====================================
+   10. CHAT ELENA
+===================================== */
+
+const overlay = document.getElementById("chatOverlay");
+const openChat = document.getElementById("openChat");
+const closeChat = document.getElementById("closeChat");
+const chatInput = document.getElementById("chatInput");
+
+function openElena() {
+
+ overlay.classList.add("active");
+ overlay.setAttribute("aria-hidden","false");
+
+ document.body.style.overflow = "hidden";
+
+ window.setTimeout(function() {
+   chatInput.focus();
+ },200);
+
+}
+
+function closeElena() {
+
+ overlay.classList.remove("active");
+ overlay.setAttribute("aria-hidden","true");
+
+ document.body.style.overflow = "";
+
+}
+
+openChat.addEventListener("click",openElena);
+closeChat.addEventListener("click",closeElena);
+
+overlay.addEventListener("click",function(event) {
+
+ if(event.target === overlay) {
+   closeElena();
+ }
+
+});
+
+document.addEventListener("keydown",function(event) {
+
+ if(event.key === "Escape") {
+
+   if(overlay.classList.contains("active")) {
+     closeElena();
+   }
+
+   if(viewer.classList.contains("active")) {
+     closeImage();
+   }
+
+ }
+
+});
+
+/* =====================================
+   11. CONTADORES
+===================================== */
+
+const counters = document.querySelectorAll("[data-count]");
+
+if("IntersectionObserver" in window) {
+
+ const counterObserver = new IntersectionObserver(function(entries,observer) {
+
+   entries.forEach(function(entry) {
+
+     if(!entry.isIntersecting) return;
+
+     const element = entry.target;
+     const target = Number(element.dataset.count);
+     const start = performance.now();
+     const duration = 1300;
+
+     function animate(now) {
+
+       const progress = Math.min((now-start)/duration,1);
+       const eased = 1-Math.pow(1-progress,3);
+
+       element.textContent = Math.round(target*eased);
+
+       if(progress < 1) {
+         requestAnimationFrame(animate);
+       }
+
+     }
+
+     requestAnimationFrame(animate);
+     observer.unobserve(element);
+
+   });
+
+ },{threshold:.5});
+
+ counters.forEach(function(element) {
+   counterObserver.observe(element);
+ });
+
+} else {
+
+ counters.forEach(function(element) {
+   element.textContent = element.dataset.count;
+ });
+
+}
+
+</script>
+
+</body>
+</html>

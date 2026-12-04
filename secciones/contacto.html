@@ -1,0 +1,667 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contacto | FERENA</title>
+<link rel="stylesheet" href="../estilo.css">
+
+<style>
+/* DISEÑO FUTURISTA FERENA */
+
+.trust-section,
+.plans-section,
+.contract-section,
+.payment-section {
+  margin: 55px auto;
+}
+
+.section-heading {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 35px;
+}
+
+.section-heading p {
+  line-height: 1.8;
+}
+
+.trust-grid,
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.trust-card,
+.plan-card,
+.contract-card,
+.payment-card {
+  position: relative;
+  overflow: hidden;
+  padding: 27px;
+  border: 1px solid rgba(120,180,255,.25);
+  border-radius: 18px;
+  background: linear-gradient(
+    145deg,
+    rgba(100,150,255,.10),
+    rgba(100,100,180,.035)
+  );
+  transition: .35s ease;
+}
+
+.trust-card:hover,
+.plan-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(100,190,255,.8);
+  box-shadow: 0 15px 40px rgba(50,120,255,.13);
+}
+
+.card-icon {
+  font-size: 32px;
+  margin-bottom: 17px;
+}
+
+.trust-card p,
+.plan-card p,
+.contract-card p,
+.payment-card p {
+  line-height: 1.75;
+}
+
+.plans-grid {
+  align-items: stretch;
+}
+
+.plan-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.plan-card.featured {
+  border-color: #5aaeff;
+  box-shadow: 0 0 25px rgba(50,140,255,.14);
+}
+
+.plan-tag {
+  display: inline-block;
+  width: fit-content;
+  padding: 7px 13px;
+  border-radius: 30px;
+  background: rgba(70,150,255,.15);
+  font-size: 12px;
+  margin-bottom: 17px;
+}
+
+.plan-price {
+  font-size: 28px;
+  font-weight: 800;
+  margin: 12px 0 4px;
+}
+
+.plan-period {
+  font-size: 13px;
+  opacity: .7;
+}
+
+.plan-card ul {
+  padding-left: 20px;
+  line-height: 2;
+  margin-bottom: 25px;
+}
+
+.plan-button {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  padding: 13px;
+  border: 1px solid rgba(100,180,255,.6);
+  border-radius: 12px;
+  margin-top: auto;
+  color: inherit;
+  transition: .3s;
+}
+
+.plan-button:hover {
+  background: rgba(70,140,255,.18);
+}
+
+.contract-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 14px;
+  margin-top: 25px;
+}
+
+.contract-item {
+  padding: 17px;
+  border-radius: 12px;
+  background: rgba(100,150,255,.07);
+  line-height: 1.7;
+}
+
+.payment-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 18px;
+  margin-top: 25px;
+}
+
+.payment-card {
+  border-style: dashed;
+}
+
+.payment-card a {
+  display: inline-block;
+  margin-top: 12px;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 25px;
+  margin-top: 55px;
+}
+
+.contact-aside {
+  padding: 25px;
+  border-radius: 18px;
+  background: rgba(100,150,255,.07);
+  border: 1px solid rgba(120,180,255,.25);
+}
+
+.contact-aside p {
+  line-height: 1.8;
+}
+
+.small-note {
+  font-size: 13px;
+  opacity: .75;
+  line-height: 1.7;
+}
+
+@media(max-width:850px) {
+  .trust-grid,
+  .plans-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media(max-width:600px) {
+  .trust-grid,
+  .plans-grid,
+  .contract-grid,
+  .payment-grid,
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+<a class="brand" href="../index.html">
+<span class="brand-mark">F</span>
+<span><b>FERENA</b><small>VENDE MÁS. CON INTELIGENCIA.</small></span>
+</a>
+
+<button class="menu-toggle" id="menuToggle">☰</button>
+
+<nav id="nav">
+<a href="../index.html">Inicio</a>
+<a href="inteligencia.html">Inteligencia</a>
+<a href="catalogo.html">Catálogo</a>
+<a href="experiencia.html">Experiencia</a>
+<a class="active" href="contacto.html">Contacto</a>
+</nav>
+
+<a class="top-cta" href="../index.html#demo">Probar a Elena ↗</a>
+</header>
+
+<main>
+
+<section class="page-hero">
+<div class="section-kicker">FERENA / CONTACTO</div>
+
+<h1>
+Construyamos una relación<br>
+<em>basada en confianza.</em>
+</h1>
+
+<p>
+La tecnología debe impulsar tu negocio con claridad,
+seguridad y profesionalismo. En FERENA creamos
+soluciones inteligentes acompañadas de acuerdos
+transparentes y atención personalizada.
+</p>
+</section>
+
+<section class="content-block">
+
+<!-- CONFIANZA -->
+
+<section class="trust-section">
+
+<div class="section-heading">
+<div class="section-kicker">CONFIANZA / SEGURIDAD</div>
+<h2>Tu negocio está en buenas manos</h2>
+
+<p>
+En FERENA creemos que la confianza es la base
+de toda relación comercial. Por eso trabajamos
+con condiciones claras, comunicación profesional
+y compromisos establecidos desde el primer día.
+</p>
+</div>
+
+<div class="trust-grid">
+
+<article class="trust-card">
+<div class="card-icon">🛡️</div>
+<h3>Transparencia</h3>
+<p>
+Conocerás los servicios contratados, sus alcances,
+sus costos y las condiciones antes de comenzar.
+</p>
+</article>
+
+<article class="trust-card">
+<div class="card-icon">🔐</div>
+<h3>Privacidad y responsabilidad</h3>
+<p>
+Promovemos el manejo responsable de la información,
+con accesos controlados y prácticas adecuadas
+para cada proyecto.
+</p>
+</article>
+
+<article class="trust-card">
+<div class="card-icon">🤝</div>
+<h3>Compromiso profesional</h3>
+<p>
+Cada proyecto cuenta con condiciones de servicio,
+responsabilidades y acuerdos definidos por escrito.
+</p>
+</article>
+
+</div>
+</section>
+
+<!-- PLANES -->
+
+<section class="plans-section">
+
+<div class="section-heading">
+<div class="section-kicker">SOLUCIONES FERENA</div>
+<h2>Elige cómo quieres crecer</h2>
+
+<p>
+Contamos con diferentes modalidades de servicio
+para adaptarnos a las necesidades y objetivos
+de cada empresa.
+</p>
+</div>
+
+<div class="plans-grid">
+
+<article class="plan-card">
+
+<span class="plan-tag">ESENCIAL</span>
+
+<h3>FERENA Inicio</h3>
+
+<div class="plan-price">Cotización</div>
+<div class="plan-period">Modalidad mensual</div>
+
+<p>
+Ideal para negocios que desean comenzar
+a utilizar inteligencia artificial para
+atender a sus clientes.
+</p>
+
+<ul>
+<li>Vendedor digital inteligente</li>
+<li>Información de productos y servicios</li>
+<li>Respuestas a preguntas frecuentes</li>
+<li>Orientación a clientes</li>
+<li>Configuración inicial</li>
+</ul>
+
+<a href="#contactForm" class="plan-button">
+Solicitar información ↗
+</a>
+
+</article>
+
+<article class="plan-card featured">
+
+<span class="plan-tag">RECOMENDADO</span>
+
+<h3>FERENA Crecimiento</h3>
+
+<div class="plan-price">Cotización</div>
+<div class="plan-period">Modalidad mensual</div>
+
+<p>
+Para negocios que buscan mejorar
+su atención, captar prospectos y
+fortalecer sus procesos comerciales.
+</p>
+
+<ul>
+<li>Todo lo incluido en Inicio</li>
+<li>Conversaciones personalizadas</li>
+<li>Captura de prospectos</li>
+<li>Flujos comerciales</li>
+<li>Seguimiento de clientes</li>
+<li>Funciones adicionales según proyecto</li>
+</ul>
+
+<a href="#contactForm" class="plan-button">
+Elegir este plan ↗
+</a>
+
+</article>
+
+<article class="plan-card">
+
+<span class="plan-tag">EMPRESARIAL</span>
+
+<h3>FERENA Empresa</h3>
+
+<div class="plan-price">Personalizado</div>
+<div class="plan-period">Proyecto a medida</div>
+
+<p>
+Diseñado para empresas que necesitan
+soluciones específicas y procesos
+de atención más avanzados.
+</p>
+
+<ul>
+<li>Diseño personalizado</li>
+<li>Flujos especializados</li>
+<li>Integraciones según viabilidad</li>
+<li>Automatizaciones</li>
+<li>Evaluación técnica</li>
+<li>Acompañamiento acordado</li>
+</ul>
+
+<a href="#contactForm" class="plan-button">
+Solicitar propuesta ↗
+</a>
+
+</article>
+
+</div>
+</section>
+
+<!-- CONTRATO -->
+
+<section class="contract-section">
+
+<div class="contract-card">
+
+<div class="section-kicker">COMPROMISO FERENA</div>
+
+<h2>Cada plan incluye un acuerdo profesional</h2>
+
+<p>
+En FERENA consideramos fundamental que cada
+cliente conozca exactamente qué está contratando.
+Por eso, antes de iniciar cualquier servicio,
+se presenta una propuesta y un contrato formal
+con las condiciones acordadas por ambas partes.
+</p>
+
+<div class="contract-grid">
+
+<div class="contract-item">
+<strong>📄 Alcance del servicio</strong>
+Funciones, características y entregables incluidos.
+</div>
+
+<div class="contract-item">
+<strong>💳 Costos y pagos</strong>
+Precio, periodicidad, fechas y condiciones de pago.
+</div>
+
+<div class="contract-item">
+<strong>📅 Vigencia</strong>
+Duración del servicio, renovaciones y cancelaciones.
+</div>
+
+<div class="contract-item">
+<strong>🔧 Soporte</strong>
+Canales, horarios y condiciones de atención.
+</div>
+
+<div class="contract-item">
+<strong>🔐 Confidencialidad</strong>
+Condiciones para el manejo de información.
+</div>
+
+<div class="contract-item">
+<strong>🤝 Responsabilidades</strong>
+Compromisos establecidos para ambas partes.
+</div>
+
+</div>
+
+<p class="small-note">
+Los servicios, precios, plazos y garantías aplicables
+se establecerán expresamente en el contrato definitivo.
+</p>
+
+</div>
+</section>
+
+<!-- PAGOS -->
+
+<section class="payment-section">
+
+<div class="section-heading">
+<div class="section-kicker">PAGOS FERENA</div>
+
+<h2>Contrata de manera sencilla y segura</h2>
+
+<p>
+Podrás realizar tus pagos mediante enlaces
+de Mercado Pago o bajo un esquema mensual
+establecido en tu contrato.
+</p>
+</div>
+
+<div class="payment-grid">
+
+<div class="payment-card">
+
+<div class="card-icon">💳</div>
+
+<h3>Mercado Pago</h3>
+
+<p>
+Paga mediante un enlace de cobro seguro.
+Aquí podrás colocar el enlace correspondiente
+a cada plan cuando esté configurado.
+</p>
+
+<!-- REEMPLAZA EL ENLACE CON TU LINK REAL -->
+
+<a href="#" class="plan-button">
+Enlace de pago pendiente
+</a>
+
+</div>
+
+<div class="payment-card">
+
+<div class="card-icon">📆</div>
+
+<h3>Mensualidades</h3>
+
+<p>
+También puedes contratar mediante pagos
+mensuales, de acuerdo con la periodicidad,
+el importe y las condiciones establecidas
+en tu contrato.
+</p>
+
+<a href="#contactForm" class="plan-button">
+Consultar mensualidades ↗
+</a>
+
+</div>
+
+</div>
+
+<p class="small-note">
+Los enlaces de pago deben configurarse con tu cuenta
+real de Mercado Pago. Las opciones de parcialidades
+o meses sin intereses dependen de las condiciones
+habilitadas por el proveedor de pagos.
+</p>
+
+</section>
+
+<!-- CONTACTO -->
+
+<section class="contact-layout" id="contacto-form">
+
+<div>
+
+<div class="section-kicker">FERENA / CONTACTO</div>
+
+<h2>Hablemos de tu proyecto</h2>
+
+<form class="contact-form" id="contactForm">
+
+<input required name="name"
+placeholder="Nombre">
+
+<input required type="email" name="email"
+placeholder="Correo electrónico">
+
+<input name="business"
+placeholder="Nombre de tu negocio">
+
+<select name="plan">
+<option value="">¿Qué plan te interesa?</option>
+<option>FERENA Inicio</option>
+<option>FERENA Crecimiento</option>
+<option>FERENA Empresa</option>
+<option>Necesito asesoría</option>
+</select>
+
+<select name="interest">
+<option value="">¿Qué te interesa explorar?</option>
+<option>Vendedor inteligente</option>
+<option>Entrenamiento de IA</option>
+<option>Ciberseguridad</option>
+<option>Proyecto a medida</option>
+</select>
+
+<textarea required name="message"
+placeholder="Cuéntanos sobre tu proyecto..."></textarea>
+
+<button class="btn btn-primary" type="submit">
+Preparar mensaje ↗
+</button>
+
+<p id="formNotice" aria-live="polite"></p>
+
+</form>
+
+</div>
+
+<aside class="contact-aside">
+
+<div class="card-icon">✦</div>
+
+<h3>Una alianza para crecer</h3>
+
+<p>
+Nuestro objetivo es ayudarte a transformar
+la manera en que tu negocio atiende,
+comunica y conecta con sus clientes.
+</p>
+
+<p>
+Cada empresa es diferente. Por eso
+analizamos tus necesidades antes de
+recomendar una solución.
+</p>
+
+<strong>
+FERENA — Vende más. Con inteligencia.
+</strong>
+
+</aside>
+
+</section>
+
+<p class="small-note">
+Este formulario de demostración no envía datos
+a un servidor. Al enviarlo, prepara un mensaje
+en tu dispositivo para copiarlo.
+</p>
+
+</section>
+</main>
+
+<footer>
+
+<a class="brand" href="../index.html">
+<span class="brand-mark">F</span>
+<span><b>FERENA</b><small>VENDE MÁS. CON INTELIGENCIA.</small></span>
+</a>
+
+<p>© 2026 FERENA</p>
+
+<a href="../index.html">Inicio ↗</a>
+
+</footer>
+
+<script src="../ferenia.js"></script>
+
+<script>
+document.getElementById('contactForm')
+.addEventListener('submit',function(e){
+
+e.preventDefault();
+
+const data = new FormData(this);
+
+const message = [...data.entries()]
+.map(([key,value]) => key + ': ' + value)
+.join('\n');
+
+const notice = document.getElementById('formNotice');
+
+if(navigator.clipboard && navigator.clipboard.writeText){
+
+navigator.clipboard.writeText(message)
+.then(() => {
+notice.textContent =
+'Mensaje copiado. Puedes pegarlo en tu correo o canal de contacto.';
+})
+.catch(() => {
+notice.textContent =
+'No fue posible copiar automáticamente. No se enviaron datos.';
+});
+
+}else{
+
+notice.textContent =
+'Tu navegador no permite copiar automáticamente. No se enviaron datos.';
+
+}
+
+});
+</script>
+
+</body>
+</html>
